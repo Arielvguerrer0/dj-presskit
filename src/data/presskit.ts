@@ -6,18 +6,39 @@ export const ruta = (archivo: string) => `${import.meta.env.BASE_URL.replace(/\/
 export type Enlace = { titulo: string; url: string };
 export type Fecha = { fecha: string; lugar: string; ciudad: string };
 export type Equipo = { tipo: 'reproductor' | 'mixer'; cantidad: number; marca: string; modelo: string; detalle: string };
+export type Foto = { id: string; titulo: string; alt: string; imagen: string; ancho: number; alto: number; foco: string; descarga: string };
+export type Paso = { titulo: string; texto: string; foto: string };
 export type Descarga = { titulo: string; detalle: string; url: string };
 
 export const artista = {
   nombre: 'Ariel Guerrero',
   genero: 'Tech House · Deep · Progressive',
   ciudad: 'Santiago de Chile',
-  // Un párrafo por línea.
+  // Cada paso es un título, un párrafo y la foto que lo acompaña (el id de una de `fotos`).
   bio: [
-    'Ariel Guerrero es un DJ de 29 años nacido en Santiago de Chile. Su conexión con la música empezó desde muy chico: a los 12 años ya tocaba la guitarra en grupos folclóricos. Sin embargo, hubo un momento que lo cambió todo: recuerda perfectamente la primera vez que vio y escuchó a Michael Jackson. El sonido del bajo, el baile y la puesta en escena lo marcaron por completo y despertaron su fascinación por el ritmo.',
-    'El 2023 fue un año clave para él. Después de asistir a varios eventos de música electrónica y sentir la vibra de la pista, decidió dar el paso hacia la cabina y aprender a mezclar. Desde ese momento, se ha dedicado a pulir su técnica y a buscar ese sonido que realmente lo defina.',
-    'La misión de Ariel es que la gente conecte con la música y logre sentir la misma emoción que él experimenta cuando toca. Moviéndose fluidamente entre el House, el Deep y el Tech House, sus sets están llenos de energía y alegría, destacando siempre un groove juguetón que se genera al mezclar buenos bajos con percusiones. Para él, tocar no es solo poner música, es compartir lo que ama y hacer que la pista disfrute con él.',
-  ],
+    {
+      titulo: 'Inicios en la música',
+      foto: 'espaldas',
+      texto: 'Ariel Guerrero es un DJ de 29 años nacido en Santiago de Chile. Su conexión con la música empezó desde muy chico: a los 12 años ya tocaba la guitarra en grupos folclóricos. Sin embargo, hubo un momento que lo cambió todo: recuerda perfectamente la primera vez que vio y escuchó a Michael Jackson. El sonido del bajo, el baile y la puesta en escena lo marcaron por completo y despertaron su fascinación por el ritmo.',
+    },
+    {
+      titulo: '2023, a la cabina',
+      foto: 'sentado',
+      texto: 'El 2023 fue un año clave para él. Después de asistir a varios eventos de música electrónica y sentir la vibra de la pista, decidió dar el paso hacia la cabina y aprender a mezclar. Desde ese momento, se ha dedicado a pulir su técnica y a buscar ese sonido que realmente lo defina.',
+    },
+    {
+      titulo: 'Que la pista conecte',
+      foto: 'frontal',
+      texto: 'La misión de Ariel es que la gente conecte con la música y logre sentir la misma emoción que él experimenta cuando toca. Moviéndose fluidamente entre el House, el Deep y el Tech House, sus sets están llenos de energía y alegría, destacando siempre un groove juguetón que se genera al mezclar buenos bajos con percusiones. Para él, tocar no es solo poner música, es compartir lo que ama y hacer que la pista disfrute con él.',
+    },
+  ] as Paso[],
+  // La imagen va en public/media y el archivo para descargar en public/descargas.
+  // `foco` es la altura de la foto que se conserva al recortarla.
+  fotos: [
+    { id: 'espaldas', titulo: 'De espaldas', alt: 'Ariel Guerrero de espaldas, mirando sobre el hombro, con polera estampada', imagen: ruta('media/foto-espaldas.webp'), ancho: 1333, alto: 2000, foco: '72%', descarga: ruta('descargas/ariel-guerrero-espaldas.jpg') },
+    { id: 'frontal', titulo: 'Frontal', alt: 'Ariel Guerrero de frente, con lentes oscuros y chaqueta de cuero', imagen: ruta('media/foto-frontal.webp'), ancho: 1276, alto: 2000, foco: '40%', descarga: ruta('descargas/ariel-guerrero-frontal.jpg') },
+    { id: 'sentado', titulo: 'Sentado', alt: 'Ariel Guerrero en una silla, con lentes oscuros y chaqueta de cuero', imagen: ruta('media/foto-sentado.webp'), ancho: 1334, alto: 2000, foco: '40%', descarga: ruta('descargas/ariel-guerrero-sentado.jpg') },
+  ] as Foto[],
   email: 'arielguerreromusic@gmail.com',
   // Perfil que muestra el reproductor de la escena Música, con todos los sets subidos.
   soundcloud: 'https://api.soundcloud.com/users/1399166826',
@@ -77,5 +98,6 @@ export const faltan = [
   !artista.redes.length && 'redes',
   !artista.fechas.length && 'fechas',
   !artista.rider.length && 'rider técnico',
+  !artista.fotos.length && 'fotos de prensa',
   !artista.descargas.length && 'descargas',
 ].filter((campo): campo is string => Boolean(campo));

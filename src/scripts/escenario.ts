@@ -2,6 +2,7 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { animarRider } from './rider';
+import { mezclarBiografia } from './biografia';
 import { iniciarReproductor } from './reproductor';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -36,6 +37,7 @@ const aparicion = new IntersectionObserver(
 );
 document.querySelectorAll('[data-reveal]').forEach((el) => aparicion.observe(el));
 
+mezclarBiografia();
 animarRider(calma);
 iniciarReproductor();
 

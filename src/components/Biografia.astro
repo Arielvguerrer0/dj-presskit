@@ -1,0 +1,24 @@
+---
+import { artista } from '../data/presskit';
+
+const fotos = artista.bio.map((paso) => artista.fotos.find((foto) => foto.id === paso.foto)).filter((foto) => foto !== undefined);
+---
+
+<section id="biografia" data-bio class="bio relative" style={`--pasos: ${artista.bio.length}`} aria-label="Biografía">
+  <div class="bio-escenario">
+    <div class="bio-fotos">
+      {fotos.map((foto) => <img data-bio-foto src={foto.imagen} alt={foto.alt} width={foto.ancho} height={foto.alto} loading="lazy" style={`object-position: 50% ${foto.foco}`} />)}
+    </div>
+    <div class="bio-textos">
+      {
+        artista.bio.map((paso, i) => (
+          <article data-bio-texto class:list={['bio-texto', i === 0 && 'is-on']}>
+            <p class="mb-2 text-sm font-bold text-acero md:mb-4">Biografía</p>
+            <h2 class="font-heading text-4xl font-normal uppercase tracking-wide md:text-5xl lg:text-7xl">{paso.titulo}</h2>
+            <p class="mt-4 text-sm text-white/75 md:mt-6 md:text-base lg:text-lg">{paso.texto}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

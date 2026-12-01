@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Escenario from '../components/Escenario.astro';
 import Onda from '../components/Onda.astro';
+import Biografia from '../components/Biografia.astro';
+import Fotos from '../components/Fotos.astro';
 import Portada from '../components/Portada.astro';
 import Rider from '../components/Rider.astro';
 import Falta from '../components/Falta.astro';
@@ -23,6 +25,7 @@ const dev = import.meta.env.DEV;
       <div class="hidden items-center gap-4 text-sm text-white/70 md:flex">
         {navegacion.map((escena) => <a href={`#${escena.id}`} class="transition-colors duration-700 ease-masa hover:text-white">{escena.etiqueta}</a>)}
         <a href="#rider" class="transition-colors duration-700 ease-masa hover:text-white">Rider</a>
+        {artista.fotos.length > 0 && <a href="#fotos" class="transition-colors duration-700 ease-masa hover:text-white">Fotos</a>}
         {(dev || artista.descargas.length > 0) && <a href="#descargas" class="transition-colors duration-700 ease-masa hover:text-white">Descargas</a>}
       </div>
       <Redes />
@@ -35,16 +38,13 @@ const dev = import.meta.env.DEV;
   <main id="contenido" class="relative z-10">
     <Portada />
 
-    <section id="biografia" class="px-4 py-24 md:px-12">
-      <h2 data-reveal class="font-heading text-5xl font-normal uppercase tracking-wide lg:text-6xl">Biografía</h2>
-      <div class="mt-8 flex max-w-[680px] flex-col gap-6 text-base text-white/75 lg:text-lg">
-        {artista.bio.map((parrafo) => <p data-reveal>{parrafo}</p>)}
-      </div>
-    </section>
+    <Biografia />
 
     <Escenario />
 
     <Rider />
+
+    {artista.fotos.length > 0 && <Fotos />}
 
     {
       (dev || artista.descargas.length > 0) && (
