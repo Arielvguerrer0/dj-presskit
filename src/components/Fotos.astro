@@ -1,16 +1,16 @@
 ---
 import downloadIcon from '@phosphor-icons/core/assets/regular/download-simple.svg?raw';
-import { artista } from '../data/presskit';
+import { artista, ruta } from '../data/presskit';
 ---
 
 <section id="fotos" class="px-4 py-24 md:px-12" aria-labelledby="fotos-titulo">
   <h2 id="fotos-titulo" data-reveal class="font-heading text-5xl font-normal uppercase tracking-wide lg:text-6xl">Fotos de prensa</h2>
-  <ul class="fotos-lista -mx-4 mt-8 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pt-1 pb-1 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible! md:px-0">
+  <ul class="fotos-lista -mx-4 mt-8 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pt-1 pb-1 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible! md:px-0 lg:grid-cols-5">
     {
       artista.fotos.map((foto) => (
         <li data-reveal class="w-[66vw] shrink-0 snap-start md:w-auto">
           <a href={foto.descarga} download class="block bg-panel ring-1 ring-linea transition-transform duration-700 ease-masa hover:-translate-y-1 active:scale-[0.98]">
-            <img src={foto.imagen} alt={foto.alt} width={foto.ancho} height={foto.alto} loading="lazy" style={`object-position: 50% ${foto.foco}`} class="aspect-4/5 w-full object-cover" />
+            <span class="block overflow-hidden"><img src={foto.imagen} alt={foto.alt} width={foto.ancho} height={foto.alto} loading="lazy" style={`object-position: 50% ${foto.foco}`} class="respira aspect-4/5 w-full object-cover" /></span>
             <span class="flex items-center justify-between gap-4 p-4 lg:p-6">
               <span>
                 <span class="block text-lg font-bold">{foto.titulo}</span>
@@ -22,5 +22,14 @@ import { artista } from '../data/presskit';
         </li>
       ))
     }
+    <li data-reveal class="w-[66vw] shrink-0 snap-start md:w-auto">
+      <a href={ruta('descargas/ariel-guerrero-fotos.zip')} download class="flex h-full min-h-64 flex-col justify-between gap-8 bg-voltaje p-4 text-black transition-transform duration-700 ease-masa hover:-translate-y-1 active:scale-[0.98] lg:p-6">
+        <span class="font-heading text-4xl uppercase leading-none tracking-wide lg:text-5xl">Todas las fotos</span>
+        <span class="flex items-end justify-between gap-4">
+          <span class="text-sm">Descargar ZIP, {artista.fotos.length} fotos en alta</span>
+          <span aria-hidden="true" class="size-8 shrink-0 [&_svg]:size-full [&_svg]:fill-current" set:html={downloadIcon} />
+        </span>
+      </a>
+    </li>
   </ul>
 </section>

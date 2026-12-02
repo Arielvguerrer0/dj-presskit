@@ -5,6 +5,13 @@ import { artista, escenasVisibles } from '../data/presskit';
 
 const titulo = 'font-heading text-5xl font-normal uppercase tracking-wide md:max-w-[55%] lg:text-7xl';
 const antetitulo = 'mb-4 text-sm font-bold text-acero';
+
+// '2026-12-07' se muestra como día grande, mes y año.
+const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const partes = (fecha: string) => {
+  const [anio, mes, dia] = fecha.split('-');
+  return { dia: dia.padStart(2, '0'), mes: meses[Number(mes) - 1], anio };
+};
 ---
 
 <section data-show style={`--escenas: ${escenasVisibles.length}`} aria-label="Presentación">
@@ -13,9 +20,9 @@ const antetitulo = 'mb-4 text-sm font-bold text-acero';
       escenasVisibles.map((escena, i) => (
         <div data-capa class:list={['capa', i === 0 && 'is-on']} aria-hidden="true">
           {(escena.imagen || escena.video) && <div class="absolute inset-0 bg-black" />}
-          {escena.imagen && <img src={escena.imagen} alt={escena.alt ?? ''} loading={i === 0 ? 'eager' : 'lazy'} class="absolute inset-0 size-full object-cover" />}
+          {escena.imagen && <img src={escena.imagen} alt={escena.alt ?? ''} loading={i === 0 ? 'eager' : 'lazy'} style={escena.foco && `object-position: 50% ${escena.foco}`} class="absolute inset-0 size-full object-cover" />}
           {escena.video && <video data-src={escena.video} muted playsinline preload="none" tabindex="-1" class="absolute inset-0 size-full object-cover" />}
-          {(escena.imagen || escena.video) && <div class="absolute inset-0 bg-black/50" />}
+          {(escena.imagen || escena.video) && <div class="absolute inset-0 bg-linear-to-t from-black via-black/70 to-black/30" />}
         </div>
       ))
     }
@@ -45,13 +52,28 @@ const antetitulo = 'mb-4 text-sm font-bold text-acero';
               <p class={antetitulo}>Fechas</p>
               <h2 class={titulo}>Dónde he tocado</h2>
               {artista.fechas.length ? (
-                <ul class="mt-6 flex max-w-xl flex-col gap-2">
-                  {artista.fechas.slice(0, 5).map((fecha) => (
-                    <li class="flex flex-wrap gap-x-4 text-base">
-                      <span class="text-white/60 tabular-nums">{fecha.fecha}</span>
-                      <span>{fecha.lugar}, {fecha.ciudad}</span>
-                    </li>
-                  ))}
+                <ul class="mt-8 max-w-3xl border-b border-white/15">
+                  {artista.fechas.slice(0, 4).map((fecha) => {
+                    const { dia, mes, anio } = partes(fecha.fecha);
+                    return (
+                      <li class="fecha grid grid-cols-[auto_1fr] items-center gap-x-6 border-t border-white/15 py-5 md:gap-x-10">
+                        <time datetime={fecha.fecha} class="flex items-baseline gap-3">
+                          <span class="font-heading text-6xl leading-none text-voltaje tabular-nums md:text-8xl">{dia}</span>
+                          <span class="flex flex-col text-sm font-bold uppercase leading-tight tracking-[0.2em]">
+                            <span>{mes}</span>
+                            <span class="text-acero">{anio}</span>
+                          </span>
+                        </time>
+                        <div class="min-w-0">
+                          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                            <span class="font-heading text-4xl uppercase leading-none tracking-wide md:text-6xl">{fecha.lugar}</span>
+                            {fecha.tipo && <span class="border border-voltaje px-2.5 py-1 text-xs font-bold uppercase tracking-[0.2em] text-voltaje">{fecha.tipo}</span>}
+                          </div>
+                          <span class="mt-2 block text-sm uppercase tracking-[0.2em] text-white/60">{fecha.ciudad}</span>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               ) : (
                 <Falta>clubes, festivales y fechas</Falta>

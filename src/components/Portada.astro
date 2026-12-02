@@ -3,7 +3,9 @@ import { artista, ruta } from '../data/presskit';
 ---
 
 <section id="inicio" class="relative flex min-h-svh flex-col justify-end overflow-hidden px-4 pt-24 pb-36 md:pb-40 md:px-12">
-  <img src={ruta('media/ariel-principal.webp')} alt="" width="1688" height="2172" fetchpriority="high" class="foto-principal" />
+  <div class="foto-principal">
+    <img src={ruta('media/foto-mirada-color.webp')} alt="" width="1276" height="2000" fetchpriority="high" />
+  </div>
   <div class="relative">
     <p class="mb-4 max-w-[680px] text-center text-sm font-bold text-white">{artista.genero}</p>
     <h1 class="mt-4 w-full max-w-[680px]">
