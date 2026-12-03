@@ -38,7 +38,7 @@ export const artista = {
     { id: 'retrato-color', titulo: 'Retrato', alt: 'Ariel Guerrero de frente, sonriendo, con polera verde estampada', imagen: ruta('media/foto-retrato-color.webp'), ancho: 1276, alto: 2000, foco: '45%', descarga: ruta('descargas/ariel-guerrero-retrato-color.jpg') },
     { id: 'frontal-color', titulo: 'Frontal', alt: 'Ariel Guerrero de frente, con lentes de sol y chaqueta de cuero, los brazos hacia adelante', imagen: ruta('media/foto-frontal-color.webp'), ancho: 1276, alto: 2000, foco: '45%', descarga: ruta('descargas/ariel-guerrero-frontal-color.jpg') },
     { id: 'sentado-color', titulo: 'Sentado', alt: 'Ariel Guerrero sentado, con lentes de sol y chaqueta de cuero, mirando a cámara', imagen: ruta('media/foto-sentado-color.webp'), ancho: 1276, alto: 2000, foco: '35%', descarga: ruta('descargas/ariel-guerrero-sentado-color.jpg') },
-    { id: 'mirada-color', titulo: 'Mirada', alt: 'Ariel Guerrero de perfil, mirando hacia arriba, con lentes iluminados y polera verde', imagen: ruta('media/foto-mirada-color.webp'), ancho: 1276, alto: 2000, foco: '40%', descarga: ruta('descargas/ariel-guerrero-mirada-color.jpg') },
+    { id: 'mirada-color', titulo: 'Mirada', alt: 'Ariel Guerrero de perfil, mirando hacia arriba, con lentes iluminados y polera verde', imagen: ruta('media/foto-mirada-color.webp'), ancho: 2138, alto: 3352, foco: '40%', descarga: ruta('descargas/ariel-guerrero-mirada-color.jpg') },
   ] as Foto[],
   email: 'arielguerreromusic@gmail.com',
   // Perfil que muestra el reproductor de la escena Música, con todos los sets subidos.
