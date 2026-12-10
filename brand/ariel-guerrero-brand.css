@@ -1,26 +1,24 @@
-/* Ariel Guerrero — tokens de marca (logo 5b "RR Espejo")
+/* Ariel Guerrero — tokens de marca (logo 5b "RR Espejo", sin sombra). Guía completa en brandbook.html.
    Fuentes (Google Fonts, licencia OFL). Agregar en el <head>:
    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> */
 
 :root {
   /* Tipografía */
-  --font-display: 'Dela Gothic One', sans-serif; /* logo y titulares grandes */
-  --font-heading: 'Anton', sans-serif;           /* títulos de sección */
+  --font-display: 'Dela Gothic One', sans-serif; /* solo el logo */
+  --font-heading: 'Anton', sans-serif;           /* títulos, en mayúsculas */
   --font-body: 'Space Mono', monospace;          /* textos, datos, botones */
 
-  /* Color: base monocromática */
-  --color-ink: #0B0B0C;      /* fondo principal */
-  --color-surface: #161617;  /* fondo secundario */
-  --color-bone: #F2EFE9;     /* texto y logo */
-  --color-steel: #8A8A8E;    /* sombra del logo y texto secundario sobre oscuro */
-  --color-steel-dark: #5E5E62; /* texto secundario sobre hueso */
+  /* Color: base */
+  --color-ink: #0B0B0C;      /* Tinta: fondo principal */
+  --color-surface: #161617;  /* Panel: tarjetas y fondos secundarios */
+  --color-line: #313131;     /* Línea: bordes y divisores */
+  --color-bone: #F2EFE9;     /* Hueso: texto y logo */
+  --color-steel: #8A8A8E;    /* Acero: texto secundario sobre oscuro */
 
-  /* Acentos opcionales: solo uno a la vez, para visuales y campañas */
-  --color-accent-volt: #E8FF3A;
-  --color-accent-ice: #3AD7FF;
-
-  /* Sombra sólida del logo: sin desenfoque */
-  --logo-shadow: drop-shadow(0.048em 0.048em 0 var(--color-steel));
+  /* Color: acentos, tomados de la polera de las fotos de prensa */
+  --color-sage: #B9D3A9;      /* Salvia: acento principal */
+  --color-sage-dark: #6B8D5C; /* Salvia oscuro: acento sobre fondos claros */
+  --color-coffee: #A0755A;    /* Café: acento secundario, detalles */
 }
 
 /* Logo 5b como texto vivo:
@@ -36,7 +34,6 @@
   font-size: 84px; /* cambia solo este valor para escalar todo el logo */
   letter-spacing: -0.02em;
   color: var(--color-bone);
-  filter: var(--logo-shadow);
 }
 .ag-logo__ariel { font-size: 0.524em; line-height: 1; text-align: center; }
 .ag-logo__guerrero { display: flex; line-height: 0.9; }
