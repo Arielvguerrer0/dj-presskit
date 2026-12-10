@@ -58,16 +58,16 @@ const partes = (fecha: string) => {
                     return (
                       <li class="fecha grid grid-cols-[auto_1fr] items-center gap-x-6 border-t border-white/15 py-5 md:gap-x-10">
                         <time datetime={fecha.fecha} class="flex items-baseline gap-3">
-                          <span class="font-heading text-6xl leading-none text-voltaje tabular-nums md:text-8xl">{dia}</span>
+                          <span class="font-heading text-6xl leading-none text-salvia tabular-nums md:text-8xl">{dia}</span>
                           <span class="flex flex-col text-sm font-bold uppercase leading-tight tracking-[0.2em]">
                             <span>{mes}</span>
-                            <span class="text-acero">{anio}</span>
+                            <span class="text-cafe">{anio}</span>
                           </span>
                         </time>
                         <div class="min-w-0">
                           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
                             <span class="font-heading text-4xl uppercase leading-none tracking-wide md:text-6xl">{fecha.lugar}</span>
-                            {fecha.tipo && <span class="border border-voltaje px-2.5 py-1 text-xs font-bold uppercase tracking-[0.2em] text-voltaje">{fecha.tipo}</span>}
+                            {fecha.tipo && <span class="border border-salvia px-2.5 py-1 text-xs font-bold uppercase tracking-[0.2em] text-salvia">{fecha.tipo}</span>}
                           </div>
                           <span class="mt-2 block text-sm uppercase tracking-[0.2em] text-white/60">{fecha.ciudad}</span>
                         </div>

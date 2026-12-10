@@ -12,7 +12,8 @@
   --color-white: #f2efe9;
   --color-black: #0b0b0c;
   --color-acero: #8a8a8e;
-  --color-voltaje: #e8ff3a;
+  --color-salvia: #b9d3a9;
+  --color-cafe: #a0755a;
   --color-panel: #161617;
   --color-linea: #313131;
   --ease-masa: cubic-bezier(0.32, 0.72, 0, 1);
@@ -36,7 +37,7 @@ li {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-voltaje);
+  outline: 2px solid var(--color-salvia);
   outline-offset: 2px;
 }
 
@@ -52,7 +53,7 @@ li {
 }
 
 .boton:hover {
-  background: var(--color-voltaje);
+  background: var(--color-salvia);
   transform: translateY(-2px);
 }
 
@@ -68,8 +69,8 @@ li {
 }
 
 .enlace:hover {
-  color: var(--color-voltaje);
-  text-decoration-color: var(--color-voltaje);
+  color: var(--color-salvia);
+  text-decoration-color: var(--color-salvia);
 }
 
 /* Sin JavaScript las escenas se leen una debajo de otra. Con él, el escenario se fija y el scroll las recorre. */
@@ -173,7 +174,7 @@ li {
 }
 
 .cabecera-enlace:hover {
-  color: var(--color-voltaje);
+  color: var(--color-cafe);
 }
 
 .cabecera-enlace:hover::after {

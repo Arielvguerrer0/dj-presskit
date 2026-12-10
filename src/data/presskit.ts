@@ -19,7 +19,7 @@ export const artista = {
     {
       titulo: 'Inicios en la música',
       foto: 'retrato-color',
-      texto: 'Ariel Guerrero es un DJ de 29 años nacido en Santiago de Chile. Su conexión con la música empezó desde muy chico: a los 12 años ya tocaba la guitarra en grupos folclóricos. Sin embargo, hubo un momento que lo cambió todo: recuerda perfectamente la primera vez que vio y escuchó a Michael Jackson. El sonido del bajo, el baile y la puesta en escena lo marcaron por completo y despertaron su fascinación por el ritmo.',
+      texto: 'Ariel Guerrero es un DJ de 29 años nacido en Santiago de Chile. Su conexión con la música empezó desde muy chico: a los 12 años ya tocaba la guitarra en grupos folclóricos. Pero hubo un momento que lo cambió todo: la primera vez que vio y escuchó a Michael Jackson. El sonido del bajo, el baile y la puesta en escena lo marcaron por completo y despertaron su fascinación por el ritmo y la música.',
     },
     {
       titulo: '2023, a la cabina',
@@ -29,7 +29,7 @@ export const artista = {
     {
       titulo: 'Que la pista conecte',
       foto: 'frontal-color',
-      texto: 'La misión de Ariel es que la gente conecte con la música y logre sentir la misma emoción que él experimenta cuando toca. Moviéndose fluidamente entre el House, el Deep y el Tech House, sus sets están llenos de energía y alegría, destacando siempre un groove juguetón que se genera al mezclar buenos bajos con percusiones. Para él, tocar no es solo poner música, es compartir lo que ama y hacer que la pista disfrute con él.',
+      texto: 'La misión de Ariel es que la gente conecte con la música y logre sentir la misma emoción que él experimenta cuando toca. Moviéndose fluidamente entre el House, el Deep y el Tech House, sus sets están llenos de energía y alegría, destacando siempre un groove juguetón que se genera al mezclar buenos bajos con percusiones.',
     },
   ] as Paso[],
   // La imagen va en public/media y el archivo para descargar en public/descargas.
@@ -60,8 +60,8 @@ export const artista = {
   // Los archivos van en public/descargas. Ejemplo: { titulo: 'Fotos', detalle: 'ZIP, 40 MB', url: '/descargas/fotos.zip' }
   descargas: [
     { titulo: 'Todas las fotos', detalle: 'ZIP con 4 fotos en JPG, 1,3 MB', url: ruta('descargas/ariel-guerrero-fotos.zip') },
-    { titulo: 'Logo', detalle: 'SVG', url: ruta('descargas/ariel-guerrero-5b-positivo.svg') },
-    { titulo: 'Logo', detalle: 'PNG transparente, 4000 px', url: ruta('descargas/ariel-guerrero-5b-positivo-4000.png') },
+    { titulo: 'Logo', detalle: 'SVG', url: ruta('descargas/ariel-guerrero-5b-positivo-sin-sombra.svg') },
+    { titulo: 'Logo', detalle: 'PNG transparente, 4000 px', url: ruta('descargas/ariel-guerrero-5b-positivo-sin-sombra-4000.png') },
   ] as Descarga[],
 };
 

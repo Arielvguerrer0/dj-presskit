@@ -16,14 +16,14 @@ import { artista, ruta } from '../data/presskit';
                 <span class="block text-lg font-bold">{foto.titulo}</span>
                 <span class="block text-sm text-white/60">Descargar JPG, {foto.ancho} × {foto.alto} px</span>
               </span>
-              <span aria-hidden="true" class="size-6 shrink-0 text-voltaje [&_svg]:size-full [&_svg]:fill-current" set:html={downloadIcon} />
+              <span aria-hidden="true" class="size-6 shrink-0 text-salvia [&_svg]:size-full [&_svg]:fill-current" set:html={downloadIcon} />
             </span>
           </a>
         </li>
       ))
     }
     <li data-reveal class="w-[66vw] shrink-0 snap-start md:w-auto">
-      <a href={ruta('descargas/ariel-guerrero-fotos.zip')} download class="flex h-full min-h-64 flex-col justify-between gap-8 bg-voltaje p-4 text-black transition-transform duration-700 ease-masa hover:-translate-y-1 active:scale-[0.98] lg:p-6">
+      <a href={ruta('descargas/ariel-guerrero-fotos.zip')} download class="flex h-full min-h-64 flex-col justify-between gap-8 bg-salvia p-4 text-black transition-transform duration-700 ease-masa hover:-translate-y-1 active:scale-[0.98] lg:p-6">
         <span class="font-heading text-4xl uppercase leading-none tracking-wide lg:text-5xl">Todas las fotos</span>
         <span class="flex items-end justify-between gap-4">
           <span class="text-sm">Descargar ZIP, {artista.fotos.length} fotos en alta</span>

@@ -10,7 +10,7 @@ const iconos: Record<string, string> = { Instagram: instagramIcon, SoundCloud: s
   {
     artista.redes.map((red) => (
       <li>
-        <a href={red.url} rel="noopener" aria-label={red.titulo} class="block p-2.5 transition-colors duration-700 ease-masa hover:text-voltaje">
+        <a href={red.url} rel="noopener" aria-label={red.titulo} class="block p-2.5 transition-colors duration-700 ease-masa hover:text-cafe">
           <span class="block size-6 [&_svg]:size-full [&_svg]:fill-current" set:html={iconos[red.titulo]} />
         </a>
       </li>
