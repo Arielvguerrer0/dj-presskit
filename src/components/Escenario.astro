@@ -57,7 +57,7 @@ const partes = (fecha: string) => {
                     const { dia, mes, anio } = partes(fecha.fecha);
                     return (
                       <li class="fecha grid grid-cols-[auto_1fr] items-center gap-x-6 border-t border-white/15 py-5 md:gap-x-10">
-                        <time datetime={fecha.fecha} class="flex items-baseline gap-3">
+                        <time datetime={fecha.fecha} class="flex min-w-28 items-baseline gap-3 md:min-w-40">
                           <span class="font-heading text-6xl leading-none text-salvia tabular-nums md:text-8xl">{dia}</span>
                           <span class="flex flex-col text-sm font-bold uppercase leading-tight tracking-[0.2em]">
                             <span>{mes}</span>

@@ -50,7 +50,7 @@ export const artista = {
     { titulo: 'Instagram', url: 'https://www.instagram.com/arielguerrerodj' },
   ] as Enlace[],
   // La fecha va como año-mes-día. `tipo` es opcional y sale destacado. Ejemplo: { fecha: '2027-03-14', lugar: 'Nombre del club', ciudad: 'Madrid', tipo: 'Closing' }
-  fechas: [{ fecha: '2026-12-07', lugar: 'Hotel W', ciudad: 'Santiago', tipo: 'Sunset' }] as Fecha[],
+  fechas: [{ fecha: '2026-12-07', lugar: 'Evento empresa', ciudad: 'Santiago', tipo: 'Estadio Croata' }] as Fecha[],
   // Ejemplo: 'Dos reproductores CDJ 3000 y mezclador DJM 900'
   // Equipo que pido en cabina. La sección Rider arma la cabina con estos datos.
   rider: [
